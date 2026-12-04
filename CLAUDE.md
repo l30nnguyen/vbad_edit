@@ -20,6 +20,7 @@ nhận ra file mp4 đã edit, **không cần edit tay**.
   (thẳng trục sân hoặc hơi chéo). Camera không lia, không zoom trong suốt trận.
 - Sân của người dùng chiếm phần lớn khung hình: nửa sân **gần** camera ở dưới, nửa **xa** ở trên, lưới ở giữa.
 - **Sân mặc định = sân GẦN camera nhất, nằm giữa khung hình.** Nếu video nào dùng sân khác, người dùng sẽ ghi chú riêng.
+- **Một sân chính, người chơi ra vào/đổi người liên tục** (không phải cùng 4 người cả buổi). Hệ quả: chuyển động trong sân KHÔNG đủ để kết luận có pha cầu (người đi vào/ra/đứng chờ cũng tạo chuyển động) → phải có tiếng đánh nối nhịp; A/B và minimap gán theo nửa sân, không theo ID người/track. Người dùng quay đoạn nghỉ dài vào hôm sau (2026-12-05) để thử.
 - Mép khung hình thường thấy **các sân bên cạnh** với người khác đang đánh → nhiễu cả hình lẫn tiếng.
 - [giả định] Thường là **đánh đôi** (4 người), đôi khi đánh đơn.
 - [giả định] Có audio thu từ mic camera; tiếng đánh cầu nghe rõ nhưng lẫn tiếng sân bên.
