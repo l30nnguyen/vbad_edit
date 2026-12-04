@@ -29,8 +29,7 @@ nhận ra file mp4 đã edit, **không cần edit tay**.
 - **Pha cầu (rally)**: từ cú giao cầu đến khi cầu chạm đất / ra ngoài / phạm lỗi. Thường 3-30 giây.
 - **Thời gian chết**: mọi thứ ngoài pha cầu.
 - **Team A** = bên **GẦN** camera. **Team B** = bên **XA** camera. Không dùng tên người.
-- **Game**: đến 21 điểm, phải hơn 2 điểm, tối đa 30. Trận thường 2-3 game, **đổi sân sau mỗi game**
-  (và ở điểm 11 của game 3).
+- **Game**: **11 chạm** (ai đạt 11 trước thắng, không cần hơn 2 điểm, không có trần). Số game/trận và quy tắc đổi sân: chưa rõ → hỏi người dùng khi làm bước 4.
 
 ## 2. Output mong muốn
 
