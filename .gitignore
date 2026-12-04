@@ -1,3 +1,5 @@
+third_party/
 samples/
 out/
 work/
+__pycache__/
