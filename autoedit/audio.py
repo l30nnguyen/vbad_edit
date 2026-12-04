@@ -4,8 +4,20 @@ import subprocess, numpy as np, librosa
 def extract_audio(video, wav, sr=22050):
     subprocess.run(["ffmpeg","-v","error","-y","-i",str(video),"-vn","-ac","1","-ar",str(sr),str(wav)],check=True)
 
+def timeline_audio(tl, workdir, sr=22050):
+    """Trích audio từng file (cache) rồi nối thành 1 tín hiệu theo timeline. Trả về (y, sr)."""
+    import soundfile as sf
+    ys = []
+    for i, f in enumerate(tl.files):
+        w = workdir/f"audio_{i:03d}_{f.stem}.wav"
+        if not w.exists(): extract_audio(f, w, sr)
+        y, _ = sf.read(str(w), dtype="float32")
+        n = int(round(tl.durs[i]*sr)); y = y[:n] if len(y) >= n else np.pad(y, (0, n-len(y)))   # khớp đúng thời lượng file
+        ys.append(y)
+    return np.concatenate(ys), sr
+
 def detect_hits(wav, lo=2000, hi=8000, delta=0.3):
-    y, sr = librosa.load(str(wav), sr=None)
+    y, sr = wav if isinstance(wav, tuple) else librosa.load(str(wav), sr=None)
     hop = 256
     S = np.abs(librosa.stft(y, n_fft=1024, hop_length=hop))
     f = librosa.fft_frequencies(sr=sr, n_fft=1024)
