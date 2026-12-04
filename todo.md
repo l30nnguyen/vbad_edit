@@ -1,6 +1,6 @@
 # todo
 
-Bước 2 (MVP audio -> cắt -> render) chạy được trên samples/sample.mp4: 10 pha, giữ 72.5s/210s. Người dùng xác nhận 10 pha là đúng (đếm tay) -> bước 2 đã kiểm chứng.
-NVENC đã chạy lại bình thường (kiểm tra 2026-12-04); render tự fallback libx264 nếu lỗi. Chỉ hỗ trợ 1 file đầu vào.
+Bước 2 (MVP audio -> cắt -> render) kiểm chứng: 10/10 pha khớp đếm tay trên clip 3:30. NVENC chạy được. Chỉ hỗ trợ 1 file đầu vào.
+Bước 3 đang dở: autoedit/court.py (homography + vẽ mô hình sân để tự kiểm); CHƯA có calib.json hợp lệ vì 4 góc sân gần camera ước lượng bằng mắt chưa khớp vạch (fisheye). Chưa cài torch (cần cho TrackNetV3/YOLO).
 
-RESUME HERE: bước 3 (cần người dùng chỉ sân của họ trong frame work/sample/f40.jpg + luật tính điểm: luật đã rõ: 11 chạm, không cách 2 điểm; còn thiếu số game/trận + đổi sân) (hiệu chỉnh sân + TrackNetV3) vì audio lẫn tiếng sân bên (163 onset/210s).
+RESUME HERE: lấy 4 góc sân (NL,NR,BR,BL) từ người dùng trên work/sample/grid_full.jpg, hoặc làm công cụ click; rồi cài torch+TrackNetV3.

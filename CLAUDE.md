@@ -19,6 +19,7 @@ nhận ra file mp4 đã edit, **không cần edit tay**.
 - Camera gắn **nam châm**, đặt **cố định, trên cao**, nhìn xuống sân từ **phía sau một đầu sân**
   (thẳng trục sân hoặc hơi chéo). Camera không lia, không zoom trong suốt trận.
 - Sân của người dùng chiếm phần lớn khung hình: nửa sân **gần** camera ở dưới, nửa **xa** ở trên, lưới ở giữa.
+- **Sân mặc định = sân GẦN camera nhất, nằm giữa khung hình.** Nếu video nào dùng sân khác, người dùng sẽ ghi chú riêng.
 - Mép khung hình thường thấy **các sân bên cạnh** với người khác đang đánh → nhiễu cả hình lẫn tiếng.
 - [giả định] Thường là **đánh đôi** (4 người), đôi khi đánh đơn.
 - [giả định] Có audio thu từ mic camera; tiếng đánh cầu nghe rõ nhưng lẫn tiếng sân bên.
