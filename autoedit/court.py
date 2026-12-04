@@ -21,6 +21,14 @@ def draw_model(img, H, color=(0,0,255)):
         seg = np.stack([np.linspace(a[i],b[i],40) for i in (0,1)],1).astype(np.float32).reshape(-1,1,2)
         q = cv2.perspectiveTransform(seg,Hi).reshape(-1,2).astype(np.int32)
         cv2.polylines(img,[q],False,color,2)
+def order_corners(pts):
+    """Sắp 4 điểm bất kể thứ tự click -> [NL, NR, BR, BL] (2 điểm y nhỏ = lưới, 2 điểm y lớn = đường cuối)."""
+    p = sorted((tuple(map(float, q)) for q in pts), key=lambda q: q[1])
+    NL, NR = sorted(p[:2]); BL, BR = sorted(p[2:])
+    return [NL, NR, BR, BL]
+def load(path):
+    d = json.load(open(path)); return order_corners(d["image_points_NL_NR_BR_BL"]), d["frame_size"]
 def save(path, img_pts, size):
+    img_pts = order_corners(img_pts)
     json.dump({"image_points_NL_NR_BR_BL": np.asarray(img_pts).tolist(), "frame_size": size,
                "court_m": [W, L]}, open(path,"w"), indent=1)
