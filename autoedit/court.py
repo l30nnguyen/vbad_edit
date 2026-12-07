@@ -32,3 +32,28 @@ def save(path, img_pts, size):
     img_pts = order_corners(img_pts)
     json.dump({"image_points_NL_NR_BR_BL": np.asarray(img_pts).tolist(), "frame_size": size,
                "court_m": [W, L]}, open(path,"w"), indent=1)
+
+
+# ---- hiệu chỉnh bằng mốc bất kỳ (>=4 giao điểm vạch nhìn thấy, không cần thấy góc sân) ----
+XS = {"biên-trái(đôi)": 0.0, "biên-trái(đơn)": SINGLES, "giữa": W/2, "biên-phải(đơn)": W-SINGLES, "biên-phải(đôi)": W}
+YS = {"lưới": 0.0, "giao ngắn gần": 1.98, "giao dài gần": L-0.76, "cuối gần": L,
+      "giao ngắn xa": -1.98, "giao dài xa": -(L-0.76), "cuối xa": -L}
+def landmark_list():
+    """[(tên, X, Y)] X ngang 0..6.10 (trái->phải nhìn từ camera), Y từ lưới: + = nửa gần camera, - = nửa xa."""
+    out = []
+    for yn, y in YS.items():
+        for xn, x in XS.items():
+            if xn == "giữa" and yn in ("lưới", "giao dài gần", "giao dài xa", "cuối gần", "cuối xa") and yn != "lưới": pass
+            out.append((f"{yn} × {xn}", x, y))
+    return out
+def homography_from_landmarks(img_pts, world_pts):
+    H, _ = cv2.findHomography(np.float32(img_pts), np.float32(world_pts), 0)
+    return H
+def save_landmarks(path, img_pts, world_pts, size, names=None):
+    H = homography_from_landmarks(img_pts, world_pts)
+    pw = to_court(H, img_pts); err = float(np.sqrt(((pw - np.float32(world_pts))**2).sum(1)).mean())
+    json.dump({"frame_size": size, "court_m": [W, L], "H_image_to_court": H.tolist(),
+               "correspondences": [[list(map(float,a)), list(map(float,b))] for a, b in zip(img_pts, world_pts)],
+               "names": names, "mean_error_m": err,
+               "note": "Y>0 nửa gần camera, Y<0 nửa xa; fisheye chưa hiệu chỉnh"}, open(path, "w"), indent=1)
+    return err

@@ -14,4 +14,9 @@ Clip UDISK (/media/leon/UDISK/DCIM/100MEDIA, 5 file 4K60 x ~21 phút, tổng 627
 KHÔNG CÓ ground truth => không tối ưu mù thêm. Độ nhạy phụ thuộc camera/clip: sample YouTube cần delta ~0.4 (10 pha), clip UDISK delta 0.7 tái tạo bản cũ (85 pha, 18% giữ). delta 0.4 trên UDISK giữ 73% (nhiễu liên tục thành pha dài). Otsu trên độ lớn cú: cùng ngưỡng 0.73 cho 2 clip nhưng sample còn 6 pha -> bỏ.
 Bản xem thử: out/udisk_first10min_v2.mp4 (16 pha, 285s).
 
-RESUME HERE: xin người dùng mốc thời gian (trong out/udisk_first10min_v2.mp4 hoặc video gốc) của các pha vẫn bị cắt giữa chừng / thừa / thiếu; dùng đó làm ground truth để chỉnh (có thể đổi hướng: bộ phân loại tiếng đánh, hoặc dùng hình ảnh).
+
+[2026-12-07] Phản hồi người dùng cho v2: tương đối chính xác; (a) giao hỏng bị cắt mất (pha 1-2 cú < min_hits) -> cần giữ vì là 1 điểm; (b) khởi động/dạo cầu 1v1 chưa loại (chủ yếu đánh ĐÔI; khi đánh đơn người dùng sẽ nói rõ) -> phân biệt bằng số người trong sân (>=3-4 = đôi) cần YOLO + calib; (c) thêm tỉ số: video này đánh 21 điểm (sample YouTube là giải đồng đội 11 điểm, KHÔNG phải sân/camera của người dùng) -> cần biết bên thắng mỗi pha.
+Clip UDISK là địa điểm KHÁC sample (sân Quán Car/TC Badminton; camera gần lưới, hai góc đường cuối gần nằm NGOÀI khung) => calib sample không dùng được. Đã viết lại autoedit/calib_tool.py: click MỐC bất kỳ trên vạch (giao điểm vạch), chọn tên mốc, >=4 điểm, nửa xa cũng dùng được; autoedit/court.py có save_landmarks/landmark_list.
+Ý định tính tỉ số: serve side = nửa sân có chuyển động mạnh nhất ngay TRƯỚC tiếng đánh đầu (server vung vợt, receiver đứng yên); winner(i)=serve side của pha i+1; kiểm chứng chéo bằng luật chẵn/lẻ (server đứng ô phải khi điểm đội giao chẵn) và việc tỉ số game chạm 21; game 21: hơn 2 điểm, trần 30 (CẦN XÁC NHẬN người dùng có hơn 2 điểm/trần 30 hay 'chạm 21' như 11 chạm trước đó).
+
+RESUME HERE: người dùng chạy `python3 -m autoedit.calib_tool /media/leon/UDISK/DCIM/100MEDIA/REC-0001-A.mp4 --t 60`, click >=4 mốc, lưu -> work/REC-0001-A/calib.json (copy sang work/REC-0001-A+4/). Sau đó: cài ultralytics (YOLO), đếm người trong sân để loại dạo cầu, tìm pha giao hỏng, serve-side/tỉ số.
