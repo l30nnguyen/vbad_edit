@@ -1,0 +1,8 @@
+{
+  "session": "/media/leon/UDISK/DCIM/100MEDIA (REC-0001-A..0005-A, quay 2026-12-05, camera cố định)",
+  "source": "người dùng xác nhận 2026-12-07 sau khi xem reel duyệt; thời gian = giây/phút:giây trên timeline nối 5 file",
+  "warmup_dao_cau": ["8:12.5", "8:43.5", "8:58.9", "9:48.7"],
+  "real_rally_flagged_wrongly_by_old_rule": ["12:14.6", "17:40.4", "18:11.3", "25:27.3"],
+  "single_1v1_block": {"range": "86:03-100:09", "status": "frame xác nhận 1 người/bên; người dùng chưa nói là đánh đơn hay dạo -> chưa xác nhận"},
+  "note": "ngưỡng dạo cầu (tốc độ TB<0.35 & P90<0.55 là mốc; <0.45/<0.9 chỉ khi cách mốc <=90s) chỉnh trên đúng 8 nhãn này -> nguy cơ khớp quá; cần thêm nhãn từ lần quay khác"
+}

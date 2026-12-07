@@ -40,4 +40,8 @@ Bộ lọc dạo cầu: tốc độ di chuyển người trong sân (autoedit/pl
 Toàn clip UDISK (85 pha): 58 rally, 8 'dạo?' (8:12, 8:43, 8:58, 9:48, 12:14, 17:40, 18:11, 25:27; chỉ 2 cái đầu/3 xác nhận), 19 '1v1?' (86:03-100:09 liền nhau, khung hình xác nhận 1 người mỗi bên). Reel duyệt 8 pha 'dạo?': out/review_warmup_candidates.mp4 (143s, 720p, thứ tự #1..#8 như liệt kê).
 CHƯA kiểm chứng: 6 pha 'dạo?' còn lại có đúng là dạo cầu không; đoạn 86-100 là 1v1 đơn hay dạo.
 
-RESUME HERE: người dùng xem reel và nói pha # nào là dạo cầu thật / pha thật; chỉnh ngưỡng nếu cần. Rồi làm giao hỏng (giữ pha 1-3 cú khi có thế giao cầu) và tỉ số 21.
+
+[2026-12-07] Người dùng xem reel: 4 pha đầu (8:12.5, 8:43.5, 8:58.9, 9:48.7) = DẠO CẦU; 4 pha sau (12:14.6, 17:40.4, 18:11.3, 25:27.3) = PHA THẬT (bị loại nhầm bởi luật cũ). Lưu nhãn: labels/udisk_session1.json.
+Luật mới (hai tầng + gần nhau theo thời gian): 'mốc' dạo cầu = >=5 frame & TB<0.35 m/s & P90<0.55; 'có vẻ' (TB<0.45 & P90<0.9) chỉ bị loại nếu cách mốc/pha đã loại <=90s (--warm-near). Kết quả: đúng 4 pha dạo cầu, 8/8 nhãn khớp. Cảnh báo: chỉnh trên đúng 8 nhãn -> có thể khớp quá. Toàn clip: 62 rally giữ (842s/6277s), 4 dạo?, 19 1v1?.
+
+RESUME HERE: người dùng duyệt bản cắt đầy đủ out/udisk_edited_1080p.mp4; rồi giao hỏng (giữ pha 1-3 cú khi có thế giao cầu 4 người) và tỉ số 21 (serve-side = nửa sân có người vung vợt ngay trước cú đầu; kiểm parity). Hỏi người dùng đoạn 86-100 phút là 1v1 đơn hay dạo.

@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--singles", action="store_true", help="buổi đánh đơn: không loại pha ít người")
     ap.add_argument("--min-players", type=int, default=3, help="pha có số người trong sân (trung vị) < số này bị coi là dạo cầu 1v1 (mặc định 3; đôi=4)")
     ap.add_argument("--review-flagged", action="store_true", help="chỉ render các pha bị gắn nhãn nghi (1v1?/dạo?) vào out/<tên>_flagged.mp4 để người dùng duyệt")
+    ap.add_argument("--warm-near", type=float, default=90, help="giây: pha nghi dạo cầu chỉ bị loại nếu nằm gần pha dạo cầu chắc chắn")
     ap.add_argument("--keep-warmup", action="store_true", help="không loại pha nghi dạo cầu (di chuyển ít)")
     a = ap.parse_args()
     files = timeline.expand(a.inputs); tl = timeline.Timeline(files)
@@ -40,10 +41,23 @@ def main():
             s = cache[key]; r["players"] = float(np.median(s["counts"])) if s["counts"] else 0.0
             r["speed"] = s["speed_mean"]; r["speed_p90"] = s["speed_p90"]
             if not a.singles and r["players"] < a.min_players: r["kind"] = "1v1?"
-            elif not a.keep_warmup and len(s["counts"]) >= 5 and s["n_steps"] >= 4 and s["speed_mean"] < 0.45 and s["speed_p90"] < 0.9: r["kind"] = "dạo?"
             if r["last"] - r["first"] > 30: r["kind"] += " dài>30s"
             print(f"\r[players] {i+1}/{len(rallies)}", end="", flush=True)
         print()
+        if not a.keep_warmup:
+            # dạo cầu diễn ra thành từng đợt: 'mốc' = rất ít di chuyển; 'có vẻ' chỉ bị loại khi gần (<= warm_near giây) một mốc/đã loại
+            def stat(r): return cache[f"{r['first']:.2f}-{r['last']:.2f}"]
+            def ok(r): s = stat(r); return len(s["counts"]) >= 5 and s["n_steps"] >= 4 and s["speed_mean"] is not None and not r["kind"].startswith("1v1")
+            strong = {i for i, r in enumerate(rallies) if ok(r) and stat(r)["speed_mean"] < 0.35 and stat(r)["speed_p90"] < 0.55}
+            loose = {i for i, r in enumerate(rallies) if ok(r) and stat(r)["speed_mean"] < 0.45 and stat(r)["speed_p90"] < 0.9}
+            warm = set(strong); changed = True
+            while changed:
+                changed = False
+                for i in loose - warm:
+                    if any(j in warm and (rallies[i]["first"] - rallies[j]["last"] <= a.warm_near and rallies[i]["first"] >= rallies[j]["last"]
+                                          or rallies[j]["first"] - rallies[i]["last"] <= a.warm_near and rallies[j]["first"] >= rallies[i]["last"]) for j in range(len(rallies))):
+                        warm.add(i); changed = True
+            for i in warm: rallies[i]["kind"] = "dạo?" + rallies[i]["kind"][5:]
     (work/"rallies.json").write_text(json.dumps(rallies, indent=1))
     with open(work/"rallies.csv","w",newline="") as f:
         w = csv.writer(f); w.writerow(["start","end","duration","hits","players","speed_mps","kind"])
