@@ -19,4 +19,6 @@ Bản xem thử: out/udisk_first10min_v2.mp4 (16 pha, 285s).
 Clip UDISK là địa điểm KHÁC sample (sân Quán Car/TC Badminton; camera gần lưới, hai góc đường cuối gần nằm NGOÀI khung) => calib sample không dùng được. Đã viết lại autoedit/calib_tool.py: click MỐC bất kỳ trên vạch (giao điểm vạch), chọn tên mốc, >=4 điểm, nửa xa cũng dùng được; autoedit/court.py có save_landmarks/landmark_list.
 Ý định tính tỉ số: serve side = nửa sân có chuyển động mạnh nhất ngay TRƯỚC tiếng đánh đầu (server vung vợt, receiver đứng yên); winner(i)=serve side của pha i+1; kiểm chứng chéo bằng luật chẵn/lẻ (server đứng ô phải khi điểm đội giao chẵn) và việc tỉ số game chạm 21; game 21: hơn 2 điểm, trần 30 (CẦN XÁC NHẬN người dùng có hơn 2 điểm/trần 30 hay 'chạm 21' như 11 chạm trước đó).
 
+Nhịp đánh (10 phút đầu UDISK): 0.55-1.0 cú/s, khoảng cách TB 1.3-1.7s, CV 0.25-0.8 -> KHÔNG tách được dạo cầu bằng nhịp audio (đồng thời có vẻ vẫn bỏ sót ~nửa số cú ở delta 0.7). Pha dài bất thường: 4:07.3 (34.6s,20 cú) và 8:57.0 (36.7s,21 cú) nghi dạo cầu -> hỏi người dùng để làm ground truth.
+
 RESUME HERE: người dùng chạy `python3 -m autoedit.calib_tool /media/leon/UDISK/DCIM/100MEDIA/REC-0001-A.mp4 --t 60`, click >=4 mốc, lưu -> work/REC-0001-A/calib.json (copy sang work/REC-0001-A+4/). Sau đó: cài ultralytics (YOLO), đếm người trong sân để loại dạo cầu, tìm pha giao hỏng, serve-side/tỉ số.
