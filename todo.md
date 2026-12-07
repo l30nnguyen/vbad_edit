@@ -10,3 +10,5 @@ Bộ lọc chuyển động trong vùng sân (autoedit/motion.py) ĐÃ ĐO VÀ K
 Clip UDISK (/media/leon/UDISK/DCIM/100MEDIA, 5 file 4K60 x ~21 phút, tổng 6277s): phát hiện (--no-render, ~4.5 phút, chủ yếu đọc USB) -> 104 pha, giữ 18.3 phút; 17 pha trong 10 phút đầu (work/REC-0001-A+4/rallies.csv). CHƯA đối chiếu số đếm tay; hits/pha median 5 hơi thấp, nghi bỏ sót tiếng đánh. Điểm bắt đầu pha: pre=3s/post=1.5s (người dùng nói start = lúc người chơi đứng sẵn giao cầu; cắt ở điểm giữa nếu 2 pha sát nhau, không gộp).
 
 RESUME HERE: xin người dùng số pha đếm tay trong 10 phút đầu (hoặc xem preview) để chấm điểm; nếu thiếu thì chỉnh delta/ngưỡng onset + dạng phổ.
+
+Render: GPU NVDEC+scale_cuda+NVENC, 10 phút đầu clip UDISK (17 pha, 235s) @1080p60 mất 86s (~2.7x realtime gồm khởi động); song song KHÔNG nhanh hơn (GPU bão hoà). Đã thêm --height, --range; bản xem thử: out/udisk_first10min.mp4 (bản này encode chưa giới hạn bitrate = 505MB; code đã đặt maxrate 12M).
