@@ -34,4 +34,10 @@ Lưu ý: calib theo TỪNG LẦN QUAY; clip YouTube sample là sân khác.
 Fix: timeline.expand bỏ file ẩn ._REC-*.mp4 (AppleDouble xuất hiện trong thư mục clip).
 CHƯA làm: giao hỏng (pha 1-3 cú), tỉ số 21.
 
-RESUME HERE: xin người dùng xác nhận (a) đoạn 86-100 phút là 1v1 thật; (b) pha 4:10 & 8:59 có phải dạo cầu; rồi làm giao hỏng (giữ pha 1-3 cú khi có thế giao cầu 4 người) và tỉ số 21 (serve-side = nửa sân có người vung vợt ngay trước cú đầu; kiểm chéo parity).
+
+[2026-12-07] Người dùng xác nhận: pha 8:09-8:12 và 8:57-8:59 là DẠO CẦU (pha 13 có 3 người, pha 15 có 4 người + 1 quả cầu nằm sàn). Pha 4:10 (35s) không bị nhắc -> coi là pha thật (=> độ dài không dùng để loại).
+Bộ lọc dạo cầu: tốc độ di chuyển người trong sân (autoedit/players.rally_stats: frame mỗi 1.5s, ghép gần nhất, m/s). Dạo cầu 13/15: TB 0.29/0.28 m/s, P90 0.47/0.46; pha thật 0.5-0.94 (P90>=1.1). Luật: >=5 frame & TB<0.45 & P90<0.9 -> 'dạo?' (loại); pha <~6s giữ (ít mẫu, không tin). Thêm --keep-warmup, --review-flagged.
+Toàn clip UDISK (85 pha): 58 rally, 8 'dạo?' (8:12, 8:43, 8:58, 9:48, 12:14, 17:40, 18:11, 25:27; chỉ 2 cái đầu/3 xác nhận), 19 '1v1?' (86:03-100:09 liền nhau, khung hình xác nhận 1 người mỗi bên). Reel duyệt 8 pha 'dạo?': out/review_warmup_candidates.mp4 (143s, 720p, thứ tự #1..#8 như liệt kê).
+CHƯA kiểm chứng: 6 pha 'dạo?' còn lại có đúng là dạo cầu không; đoạn 86-100 là 1v1 đơn hay dạo.
+
+RESUME HERE: người dùng xem reel và nói pha # nào là dạo cầu thật / pha thật; chỉnh ngưỡng nếu cần. Rồi làm giao hỏng (giữ pha 1-3 cú khi có thế giao cầu) và tỉ số 21.

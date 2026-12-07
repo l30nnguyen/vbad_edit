@@ -16,6 +16,8 @@ def main():
     ap.add_argument("--calib", help="calib_fit.json của lần quay này -> đếm người trong sân (YOLO) để loại dạo cầu 1v1")
     ap.add_argument("--singles", action="store_true", help="buổi đánh đơn: không loại pha ít người")
     ap.add_argument("--min-players", type=int, default=3, help="pha có số người trong sân (trung vị) < số này bị coi là dạo cầu 1v1 (mặc định 3; đôi=4)")
+    ap.add_argument("--review-flagged", action="store_true", help="chỉ render các pha bị gắn nhãn nghi (1v1?/dạo?) vào out/<tên>_flagged.mp4 để người dùng duyệt")
+    ap.add_argument("--keep-warmup", action="store_true", help="không loại pha nghi dạo cầu (di chuyển ít)")
     a = ap.parse_args()
     files = timeline.expand(a.inputs); tl = timeline.Timeline(files)
     name = files[0].stem + (f"+{len(files)-1}" if len(files) > 1 else "")
@@ -33,22 +35,27 @@ def main():
         cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
         for i, r in enumerate(rallies):
             key = f"{r['first']:.2f}-{r['last']:.2f}"
-            if key not in cache:
-                cache[key] = [len(players.people_on_court(cm, k, players.detect_people(players.grab_frame(tl, float(t)))))
-                              for t in np.linspace(r["first"], r["last"], 5)]
-                cache_f.write_text(json.dumps(cache))
-            r["players"] = float(np.median(cache[key]))
+            if key not in cache or "speed_p90" not in cache[key]:
+                cache[key] = players.rally_stats(tl, cm, r["first"], r["last"], k=k); cache_f.write_text(json.dumps(cache))
+            s = cache[key]; r["players"] = float(np.median(s["counts"])) if s["counts"] else 0.0
+            r["speed"] = s["speed_mean"]; r["speed_p90"] = s["speed_p90"]
             if not a.singles and r["players"] < a.min_players: r["kind"] = "1v1?"
+            elif not a.keep_warmup and len(s["counts"]) >= 5 and s["n_steps"] >= 4 and s["speed_mean"] < 0.45 and s["speed_p90"] < 0.9: r["kind"] = "dạo?"
             if r["last"] - r["first"] > 30: r["kind"] += " dài>30s"
             print(f"\r[players] {i+1}/{len(rallies)}", end="", flush=True)
         print()
     (work/"rallies.json").write_text(json.dumps(rallies, indent=1))
     with open(work/"rallies.csv","w",newline="") as f:
-        w = csv.writer(f); w.writerow(["start","end","duration","hits","players","kind"])
-        for r in rallies: w.writerow([f"{r['start']:.2f}",f"{r['end']:.2f}",f"{r['end']-r['start']:.2f}",r["hits"],r.get("players",""),r["kind"]])
-    dropped = [r for r in rallies if r["kind"].startswith("1v1")]
-    if dropped: print(f"loại {len(dropped)} pha nghi 1v1 (xem cột kind trong rallies.csv)")
-    rallies = [r for r in rallies if not r["kind"].startswith("1v1")]
+        w = csv.writer(f); w.writerow(["start","end","duration","hits","players","speed_mps","kind"])
+        for r in rallies: w.writerow([f"{r['start']:.2f}",f"{r['end']:.2f}",f"{r['end']-r['start']:.2f}",r["hits"],r.get("players",""),"" if r.get("speed") is None else f"{r['speed']:.2f}",r["kind"]])
+    drop = ("1v1?", "dạo?")
+    if a.review_flagged:
+        fl = [r for r in rallies if r["kind"].startswith("dạo")]
+        for n, r in enumerate(fl, 1): print(f"  #{n:2d} nguồn {int(r['first']//60)}:{r['first']%60:04.1f}  {r['kind']}")
+        render.render_cut(tl, fl, a.output or f"out/{name}_flagged.mp4", height=a.height or 720); print("-> reel duyệt"); return
+    dropped = [r for r in rallies if r["kind"].split(" ")[0] in drop]
+    if dropped: print(f"loại {len(dropped)} pha nghi 1v1/dạo cầu (xem cột kind trong rallies.csv)")
+    rallies = [r for r in rallies if r["kind"].split(" ")[0] not in drop]
     kept = sum(r["end"]-r["start"] for r in rallies)
     print(f"{len(hits)} cú mạnh/{len(weak)} cú yếu -> {len(rallies)} pha, giữ {kept:.1f}s / {tl.total:.1f}s")
     if a.no_render: return
