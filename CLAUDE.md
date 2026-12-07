@@ -25,13 +25,13 @@ nhận ra file mp4 đã edit, **không cần edit tay**.
 - [giả định] Thường là **đánh đôi** (4 người), đôi khi đánh đơn.
 - [giả định] Có audio thu từ mic camera; tiếng đánh cầu nghe rõ nhưng lẫn tiếng sân bên.
 - Chưa biết fps / độ phân giải → **việc đầu tiên: chạy `ffprobe` trên file mẫu**.
-- Vị trí camera có thể xê dịch chút giữa các buổi (vì gắn nam châm).
+- **Mỗi lần quay = 1 vị trí đặt camera** (có thể giống hoặc khác lần trước); các file của một lần quay có tên tăng dần (REC-0001-A, REC-0002-A...). → calib.json là **theo từng lần quay (bộ file đầu vào)**, không dùng chung giữa các lần quay trừ khi người dùng nói camera đặt giống nhau. Camera gắn nam châm nên có thể xê dịch chút.
 
 ### Thuật ngữ
 - **Pha cầu (rally)**: từ cú giao cầu đến khi cầu chạm đất / ra ngoài / phạm lỗi. Thường 3-30 giây.
 - **Thời gian chết**: mọi thứ ngoài pha cầu.
 - **Team A** = bên **GẦN** camera. **Team B** = bên **XA** camera. Không dùng tên người.
-- **Game**: **11 chạm** (ai đạt 11 trước thắng, không cần hơn 2 điểm, không có trần). Số game/trận và quy tắc đổi sân: chưa rõ → hỏi người dùng khi làm bước 4.
+- **Game**: tuỳ buổi. Video giải đồng đội (sample YouTube) = 11 chạm. Video của người dùng (UDISK) = **21 điểm, luật chuẩn: cách 2 điểm, trần 30** (29-29 thì ai chạm 30 trước thắng). Số game/trận và quy tắc đổi sân: chưa rõ → hỏi người dùng khi làm bước 4. Luật điểm phải là THAM SỐ (`--points 21|11`), không hard-code.
 
 ## 2. Output mong muốn
 
