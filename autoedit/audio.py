@@ -26,20 +26,22 @@ def detect_hits(wav, lo=2000, hi=8000, delta=0.3):
     return librosa.onset.onset_detect(onset_envelope=flux, sr=sr, hop_length=hop,
                                       units="time", delta=delta, wait=3)
 
-def group_rallies(hits, max_gap=2.5, min_hits=4, min_dur=2.0, pad=1.0, total=None):
-    rallies, cur = [], []
+def group_rallies(hits, max_gap=2.5, min_hits=4, min_dur=2.0, pre=3.0, post=1.5, total=None):
+    """Gom tiếng đánh thành pha. Mỗi pha giữ 'first'/'last' (tiếng đánh đầu/cuối) và start/end đã đệm.
+    Hai pha sát nhau KHÔNG bị gộp: chỗ đệm chồng nhau thì cắt ở điểm giữa last(trước) và first(sau)."""
+    groups, cur = [], []
     for t in hits:
         if cur and t - cur[-1] > max_gap:
-            rallies.append(cur); cur = []
+            groups.append(cur); cur = []
         cur.append(float(t))
-    if cur: rallies.append(cur)
-    out = []
-    for r in rallies:
-        if len(r) >= min_hits and r[-1] - r[0] >= min_dur:
-            s, e = max(0, r[0] - pad), r[-1] + pad
-            if total: e = min(e, total)
-            if out and s <= out[-1]["end"]:      # đệm chồng nhau thì gộp
-                out[-1]["end"] = e; out[-1]["hits"] += len(r)
-            else:
-                out.append({"start": s, "end": e, "hits": len(r)})
+    if cur: groups.append(cur)
+    out = [{"first": g[0], "last": g[-1], "hits": len(g)} for g in groups
+           if len(g) >= min_hits and g[-1] - g[0] >= min_dur]
+    for i, r in enumerate(out):
+        s, e = r["first"] - pre, r["last"] + post
+        if i > 0:
+            s = max(s, (out[i-1]["last"] + r["first"]) / 2)
+        if i + 1 < len(out):
+            e = min(e, (r["last"] + out[i+1]["first"]) / 2)
+        r["start"], r["end"] = max(0.0, s), min(e, total) if total else e
     return out
