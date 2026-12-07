@@ -7,4 +7,6 @@ TrackNetV3 (third_party/, ckpts đã tải) THỬ VÀ BỎ: trên clip này bám
 
 Bộ lọc chuyển động trong vùng sân (autoedit/motion.py) ĐÃ ĐO VÀ KHÔNG DÙNG: motion TB trong pha 2.10 vs ngoài pha 2.28 (không phân biệt được; người đi lại/ra vào liên tục). Giữ file làm tham khảo, KHÔNG nối vào pipeline.
 
-RESUME HERE: chờ clip quay ngày 2026-12-05 (nghỉ dài + đổi người). Khi có: chạy pipeline, xin người dùng số pha đếm tay, rồi làm audio mạnh hơn (nhịp đánh đều 0.4-1.5s + dạng phổ tiếng cầu + ngưỡng theo nền). Song song có thể làm: nhiều file đầu vào (timeline chung) vì camera tự cắt file nhỏ.
+Clip UDISK (/media/leon/UDISK/DCIM/100MEDIA, 5 file 4K60 x ~21 phút, tổng 6277s): phát hiện (--no-render, ~4.5 phút, chủ yếu đọc USB) -> 104 pha, giữ 18.3 phút; 17 pha trong 10 phút đầu (work/REC-0001-A+4/rallies.csv). CHƯA đối chiếu số đếm tay; hits/pha median 5 hơi thấp, nghi bỏ sót tiếng đánh. Điểm bắt đầu pha: pre=3s/post=1.5s (người dùng nói start = lúc người chơi đứng sẵn giao cầu; cắt ở điểm giữa nếu 2 pha sát nhau, không gộp).
+
+RESUME HERE: xin người dùng số pha đếm tay trong 10 phút đầu (hoặc xem preview) để chấm điểm; nếu thiếu thì chỉnh delta/ngưỡng onset + dạng phổ.
