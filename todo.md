@@ -9,6 +9,9 @@ Bộ lọc chuyển động trong vùng sân (autoedit/motion.py) ĐÃ ĐO VÀ K
 
 Clip UDISK (/media/leon/UDISK/DCIM/100MEDIA, 5 file 4K60 x ~21 phút, tổng 6277s): phát hiện (--no-render, ~4.5 phút, chủ yếu đọc USB) -> 104 pha, giữ 18.3 phút; 17 pha trong 10 phút đầu (work/REC-0001-A+4/rallies.csv). CHƯA đối chiếu số đếm tay; hits/pha median 5 hơi thấp, nghi bỏ sót tiếng đánh. Điểm bắt đầu pha: pre=3s/post=1.5s (người dùng nói start = lúc người chơi đứng sẵn giao cầu; cắt ở điểm giữa nếu 2 pha sát nhau, không gộp).
 
-RESUME HERE: xin người dùng số pha đếm tay trong 10 phút đầu (hoặc xem preview) để chấm điểm; nếu thiếu thì chỉnh delta/ngưỡng onset + dạng phổ.
 
-Render: GPU NVDEC+scale_cuda+NVENC, 10 phút đầu clip UDISK (17 pha, 235s) @1080p60 mất 86s (~2.7x realtime gồm khởi động); song song KHÔNG nhanh hơn (GPU bão hoà). Đã thêm --height, --range; bản xem thử: out/udisk_first10min.mp4 (bản này encode chưa giới hạn bitrate = 505MB; code đã đặt maxrate 12M).
+[2026-12-07] Lỗi người dùng báo: pha bị cắt giữa chừng (cầu chưa chạm đất). Tìm ra: (1) librosa onset_detect chuẩn hóa theo MAX toàn tín hiệu -> bất ổn trên video dài (tín hiệu lệch 0.17s => 1020 vs 1595 onset); đã thay bằng chuẩn hóa theo phân vị 99.9 (audio.detect_hits). (2) đệm cuối 1.5s ngắn -> post=3.0, max_gap 3.5. Có thêm hysteresis 2 ngưỡng (weak/strong) trong group_rallies nhưng mặc định strong=weak=0.7 (tức tắt) vì thử mù không hội tụ.
+KHÔNG CÓ ground truth => không tối ưu mù thêm. Độ nhạy phụ thuộc camera/clip: sample YouTube cần delta ~0.4 (10 pha), clip UDISK delta 0.7 tái tạo bản cũ (85 pha, 18% giữ). delta 0.4 trên UDISK giữ 73% (nhiễu liên tục thành pha dài). Otsu trên độ lớn cú: cùng ngưỡng 0.73 cho 2 clip nhưng sample còn 6 pha -> bỏ.
+Bản xem thử: out/udisk_first10min_v2.mp4 (16 pha, 285s).
+
+RESUME HERE: xin người dùng mốc thời gian (trong out/udisk_first10min_v2.mp4 hoặc video gốc) của các pha vẫn bị cắt giữa chừng / thừa / thiếu; dùng đó làm ground truth để chỉnh (có thể đổi hướng: bộ phân loại tiếng đánh, hoặc dùng hình ảnh).
