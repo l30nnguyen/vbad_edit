@@ -28,4 +28,10 @@ Lưu ý: calib theo TỪNG LẦN QUAY; clip YouTube sample là sân khác.
 
 [2026-12-07] calib_tool v3 (theo gợi ý người dùng: vẽ sơ đồ sân, chỉnh giao điểm): sơ đồ sân bên trái tô sáng điểm cần click, >=4 điểm -> tự dự đoán các giao điểm còn lại (vòng cam rỗng) để KÉO chỉnh; zoom (lăn chuột), kính lúp x6, 'Khớp vạch tự động' (1.3s, có méo ống kính), Lưu ghi calib.json + calib_fit.json; tự nạp calib cũ để chỉnh tiếp. Đã tự kiểm bằng Chrome headless (render, nạp calib cũ, API predict/fit) nhưng CHƯA thử thao tác chuột thật.
 
-RESUME HERE: người dùng xác nhận/chỉnh calib (python3 -m autoedit.calib_tool <REC-0001-A.mp4>); rồi cài ultralytics (YOLO), đếm người trong sân (court_fit.CourtMap) để loại dạo cầu; giữ pha giao hỏng; tỉ số 21 (cách 2, trần 30).
+
+[2026-12-07] Calib UDISK được người dùng xác nhận '99% chính xác'; kiểm tra lại cả buổi (12 thời điểm phút 1-102): sai số trung vị tới vạch trắng 1-3px/4K => camera KHÔNG xê dịch.
+Đếm người YOLO (autoedit/players.py; CLI --calib work/REC-0001-A/calib_fit.json; cache work/<tên>/players.json; ~6.7 phút cho 85 pha x 5 frame): 85 pha: 56 pha 4 người, 7 pha 5, 19 pha 2 người, 2 pha 3. 19 pha '1v1?' LIỀN NHAU ở phút 86:03-100:09 (frame xác nhận chỉ 1 người mỗi bên) -> bị loại khỏi render (--singles để giữ). 2 pha dài>30s (4:10, 8:59, 4 người) chỉ gắn nhãn, KHÔNG loại; pha 15 (8:57) có 1 quả cầu nằm trên sàn trong lúc 4 người đứng -> nghi dạo cầu 2v2 nhiều trái. Kết quả: 66 pha giữ, 929s/6277s.
+Fix: timeline.expand bỏ file ẩn ._REC-*.mp4 (AppleDouble xuất hiện trong thư mục clip).
+CHƯA làm: giao hỏng (pha 1-3 cú), tỉ số 21.
+
+RESUME HERE: xin người dùng xác nhận (a) đoạn 86-100 phút là 1v1 thật; (b) pha 4:10 & 8:59 có phải dạo cầu; rồi làm giao hỏng (giữ pha 1-3 cú khi có thế giao cầu 4 người) và tỉ số 21 (serve-side = nửa sân có người vung vợt ngay trước cú đầu; kiểm chéo parity).

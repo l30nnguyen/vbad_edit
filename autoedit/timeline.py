@@ -9,6 +9,7 @@ def expand(inputs):
         if p.is_dir(): files += sorted(p.glob("*.mp4")) + sorted(p.glob("*.MP4"))
         elif any(c in i for c in "*?["): files += [Path(x) for x in sorted(glob.glob(i))]
         else: files.append(p)
+    files = [f for f in files if not f.name.startswith(".")]        # bỏ file ẩn/AppleDouble (._REC-*.mp4) không phải video
     files = sorted(set(files), key=lambda f: f.name)       # tên file action cam tăng theo thời gian quay
     if not files: raise SystemExit("Không tìm thấy file mp4 nào")
     return files
