@@ -25,4 +25,7 @@ Nhịp đánh (10 phút đầu UDISK): 0.55-1.0 cú/s, khoảng cách TB 1.3-1.7
 [2026-12-07] Calib UDISK xong: work/REC-0001-A/calib.json (10 mốc người dùng click, chỉ phủ vùng lưới->giao ngắn; mean 12cm với homography thuần) + khớp vạch tự động (autoedit/court_fit.py: fit_landmarks + refine, méo k1,k2 + lệch tâm) -> work/REC-0001-A/calib_fit.json. Sai số tới vạch trắng: trung vị 4.3px / TB 10.3px trên ảnh 4K (~1cm). Overlay: work/REC-0001-A/fit2_overlay.jpg. Dùng court_fit.CourtMap(calib_fit.json).to_court(px)/to_image(world) (khứ hồi đúng 1e-14). Còn lệch ~1 bề rộng vạch ở biên đơn phải. Khung 3840x2160, dùng frame t=60s.
 Lưu ý: calib theo TỪNG LẦN QUAY; clip YouTube sample là sân khác.
 
-RESUME HERE: người dùng xác nhận overlay; cài ultralytics (YOLO), đếm người trong sân (CourtMap) cho các pha để loại dạo cầu; giữ pha giao hỏng; tỉ số 21 (cách 2, trần 30).
+
+[2026-12-07] calib_tool v3 (theo gợi ý người dùng: vẽ sơ đồ sân, chỉnh giao điểm): sơ đồ sân bên trái tô sáng điểm cần click, >=4 điểm -> tự dự đoán các giao điểm còn lại (vòng cam rỗng) để KÉO chỉnh; zoom (lăn chuột), kính lúp x6, 'Khớp vạch tự động' (1.3s, có méo ống kính), Lưu ghi calib.json + calib_fit.json; tự nạp calib cũ để chỉnh tiếp. Đã tự kiểm bằng Chrome headless (render, nạp calib cũ, API predict/fit) nhưng CHƯA thử thao tác chuột thật.
+
+RESUME HERE: người dùng xác nhận/chỉnh calib (python3 -m autoedit.calib_tool <REC-0001-A.mp4>); rồi cài ultralytics (YOLO), đếm người trong sân (court_fit.CourtMap) để loại dạo cầu; giữ pha giao hỏng; tỉ số 21 (cách 2, trần 30).
