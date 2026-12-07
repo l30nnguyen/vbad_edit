@@ -21,4 +21,8 @@ Clip UDISK là địa điểm KHÁC sample (sân Quán Car/TC Badminton; camera 
 
 Nhịp đánh (10 phút đầu UDISK): 0.55-1.0 cú/s, khoảng cách TB 1.3-1.7s, CV 0.25-0.8 -> KHÔNG tách được dạo cầu bằng nhịp audio (đồng thời có vẻ vẫn bỏ sót ~nửa số cú ở delta 0.7). Pha dài bất thường: 4:07.3 (34.6s,20 cú) và 8:57.0 (36.7s,21 cú) nghi dạo cầu -> hỏi người dùng để làm ground truth.
 
-RESUME HERE: người dùng chạy `python3 -m autoedit.calib_tool /media/leon/UDISK/DCIM/100MEDIA/REC-0001-A.mp4 --t 60`, click >=4 mốc, lưu -> work/REC-0001-A/calib.json (copy sang work/REC-0001-A+4/). Sau đó: cài ultralytics (YOLO), đếm người trong sân để loại dạo cầu, tìm pha giao hỏng, serve-side/tỉ số.
+
+[2026-12-07] Calib UDISK xong: work/REC-0001-A/calib.json (10 mốc người dùng click, chỉ phủ vùng lưới->giao ngắn; mean 12cm với homography thuần) + khớp vạch tự động (autoedit/court_fit.py: fit_landmarks + refine, méo k1,k2 + lệch tâm) -> work/REC-0001-A/calib_fit.json. Sai số tới vạch trắng: trung vị 4.3px / TB 10.3px trên ảnh 4K (~1cm). Overlay: work/REC-0001-A/fit2_overlay.jpg. Dùng court_fit.CourtMap(calib_fit.json).to_court(px)/to_image(world) (khứ hồi đúng 1e-14). Còn lệch ~1 bề rộng vạch ở biên đơn phải. Khung 3840x2160, dùng frame t=60s.
+Lưu ý: calib theo TỪNG LẦN QUAY; clip YouTube sample là sân khác.
+
+RESUME HERE: người dùng xác nhận overlay; cài ultralytics (YOLO), đếm người trong sân (CourtMap) cho các pha để loại dạo cầu; giữ pha giao hỏng; tỉ số 21 (cách 2, trần 30).
