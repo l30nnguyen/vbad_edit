@@ -1,0 +1,10 @@
+{
+  "source": "người dùng cho 2026-12-09; A=gần camera, B=xa camera; mốc = giây trên timeline nối 5 file",
+  "games": [
+    {"match": 7, "start": 3340.8, "end": 3656.2, "score_near_far": [6, 21], "rallies": 27},
+    {"match": 8, "game": "a", "start": 3690.8, "end": 4210, "score_near_far": [21, 15], "rallies": 36, "note": "61:31 - 1:10:10"},
+    {"match": 8, "game": "b", "start": 4254, "end": 4692.4, "score_near_far": [21, 19], "rallies": 40, "note": "1:10:54 - 1:18:12 (người dùng gõ 178:12, hiểu là 1:18:12)"}
+  ],
+  "no_score": {"match": 1, "reason": "mất khúc đầu, không có full trận"},
+  "note": "match 8 = 2 game (sửa lại câu '1 trận = 1 game'); tổng 2 tỉ số = số pha"
+}

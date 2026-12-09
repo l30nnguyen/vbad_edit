@@ -1,0 +1,10 @@
+{
+ "matches_file": "labels/udisk_session1_matches.json (11 trận, đã gộp 2 trận 6+7 cũ do đổi sân giữa trận)",
+ "format": {
+  "1-9": "đánh đôi (giả định, chưa xác nhận từng trận)",
+  "10-11": "ĐÁNH ĐƠN (người dùng xác nhận 2026-12-09; theo số cũ là trận 11, 12)"
+ },
+ "side_change": "trận 6 (45:34.9-55:11.5) có đổi sân ở khoảng 51:06-51:19; A/B theo nửa sân gần/xa camera nên tỉ số phải đổi bên khi đổi sân",
+ "unknown": "tỉ số cuối từng game (chưa có)",
+ "games": "Hầu hết trận = 1 game 21 điểm; NGOẠI LỆ trận 8 (61:31-78:12) = 2 game (tách ở khoảng 70:10-70:54). Trận 1 mất khúc đầu. Tỉ số đã biết: labels/udisk_session1_scores.json"
+}
