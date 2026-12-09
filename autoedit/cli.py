@@ -19,11 +19,22 @@ def main():
     ap.add_argument("--review-flagged", action="store_true", help="chỉ render các pha bị gắn nhãn nghi (1v1?/dạo?) vào out/<tên>_flagged.mp4 để người dùng duyệt")
     ap.add_argument("--warm-near", type=float, default=90, help="giây: pha nghi dạo cầu chỉ bị loại nếu nằm gần pha dạo cầu chắc chắn")
     ap.add_argument("--keep-warmup", action="store_true", help="không loại pha nghi dạo cầu (di chuyển ít)")
+    ap.add_argument("--matches", nargs="?", const="", help="render từng trận đã đánh dấu (mặc định work/<tên>/matches.json từ autoedit.match_tool), giữ nguyên liền mạch")
     a = ap.parse_args()
     files = timeline.expand(a.inputs); tl = timeline.Timeline(files)
     name = files[0].stem + (f"+{len(files)-1}" if len(files) > 1 else "")
     work = Path("work")/name; work.mkdir(parents=True, exist_ok=True)
     print(f"{len(files)} file, tổng {tl.total:.1f}s")
+    if a.matches is not None:
+        # chế độ theo trận do người dùng đánh dấu (autoedit.match_tool): giữ nguyên liền mạch từng trận, KHÔNG cắt từng pha
+        mf = Path(a.matches) if a.matches else work/"matches.json"
+        ms = [m for m in json.loads(mf.read_text())["matches"] if m.get("end") is not None]
+        if not ms: raise SystemExit(f"{mf}: chưa có trận nào có đủ bắt đầu và kết thúc")
+        for n, m in enumerate(ms, 1):
+            out = Path(a.output).with_name(f"{Path(a.output).stem}_match{n:02d}.mp4") if a.output else Path(f"out/{name}_match{n:02d}.mp4")
+            print(f"trận {n}: {m['start']/60:.1f}-{m['end']/60:.1f} phút ({(m['end']-m['start'])/60:.1f} phút) -> {out}")
+            render.render_cut(tl, [{"start": m["start"], "end": m["end"]}], out, height=a.height)
+        return
     sig = audio.timeline_audio(tl, work)
     hits = audio.detect_hits(sig, delta=a.delta_strong)
     weak = audio.detect_hits(sig, delta=a.delta_weak)

@@ -1,0 +1,160 @@
+{
+ "start": 3340.8,
+ "end": 3656.2,
+ "expected": [
+  6,
+  21
+ ],
+ "cues": [
+  {
+   "t": 3351.6,
+   "side": "B",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3361.46,
+   "side": "A",
+   "manual": false,
+   "hits": 2
+  },
+  {
+   "t": 3373.42,
+   "side": "B",
+   "manual": false,
+   "hits": 6
+  },
+  {
+   "t": 3381.39,
+   "side": "A",
+   "manual": false,
+   "hits": 4
+  },
+  {
+   "t": 3394.48,
+   "side": "X",
+   "manual": false,
+   "hits": 13
+  },
+  {
+   "t": 3413.18,
+   "side": "X",
+   "manual": false,
+   "hits": 12
+  },
+  {
+   "t": 3430.25,
+   "side": "B",
+   "manual": false,
+   "hits": 5
+  },
+  {
+   "t": 3453.82,
+   "side": "B",
+   "manual": false,
+   "hits": 16
+  },
+  {
+   "t": 3478.62,
+   "side": "B",
+   "manual": false,
+   "hits": 15
+  },
+  {
+   "t": 3500.59,
+   "side": "X",
+   "manual": false,
+   "hits": 5
+  },
+  {
+   "t": 3517.8,
+   "side": "X",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3522.89,
+   "side": "B",
+   "manual": false,
+   "hits": 4
+  },
+  {
+   "t": 3537.73,
+   "side": "B",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3543.77,
+   "side": "X",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3550.31,
+   "side": "B",
+   "manual": false,
+   "hits": 5
+  },
+  {
+   "t": 3566.5,
+   "side": "B",
+   "manual": false,
+   "hits": 5
+  },
+  {
+   "t": 3572.52,
+   "side": "X",
+   "manual": false,
+   "hits": 2
+  },
+  {
+   "t": 3581.55,
+   "side": "X",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3588.73,
+   "side": "B",
+   "manual": false,
+   "hits": 8
+  },
+  {
+   "t": 3599.33,
+   "side": "X",
+   "manual": false,
+   "hits": 3
+  },
+  {
+   "t": 3607.36,
+   "side": "B",
+   "manual": false,
+   "hits": 6
+  },
+  {
+   "t": 3618.01,
+   "side": "X",
+   "manual": false,
+   "hits": 2
+  },
+  {
+   "t": 3623.21,
+   "side": "A",
+   "manual": false,
+   "hits": 11
+  },
+  {
+   "t": 3636.55,
+   "side": "X",
+   "manual": false,
+   "hits": 2
+  },
+  {
+   "t": 3647.05,
+   "side": "B",
+   "manual": false,
+   "hits": 7
+  }
+ ]
+}
